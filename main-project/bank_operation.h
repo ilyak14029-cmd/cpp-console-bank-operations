@@ -19,7 +19,7 @@ struct day_time
 
 struct bank_operation
 {
-    date_operation_date;
+    date operation_date;
     day_time operation_time;
     char type[MAX_STRING_SIZE];
     char account[MAX_STRING_SIZE];
