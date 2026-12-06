@@ -8,6 +8,7 @@ using namespace std;
 #include "file_reader.h"
 #include "constants.h"
 #include "filter.h"
+#include "sorting.h"
 
 void output(bank_operation* op)
 {
@@ -30,7 +31,8 @@ int main()
 
     cout << "Лабораторная работа №8. GIT\n";
     cout << "Вариант №7. Банковские операции\n";
-    cout << "Автор: Илья Кожемякин\n\n";
+    cout << "Автор: Илья Кожемякин\n";
+    cout << "Группа: 26Пинж1д\n\n";
     bank_operation* operations[MAX_FILE_ROWS_COUNT];
     int size;
     try
@@ -43,13 +45,14 @@ int main()
         }
 
         bool (*check_function)(bank_operation*) = NULL;
-        cout << "\nВыберите фильтр:\n";
+        cout << "\nВыберите действие:\n";
         cout << "1) Вывести все приходные операции\n";
         cout << "2) Вывести все операции за ноябрь 2021 года\n";
+        cout << "3) Отсортировать операции\n";
         cout << "\nНомер выбранного пункта: ";
         int item;
         cin >> item;
-        cout << "\n";
+        cout << '\n';
         switch (item)
         {
         case 1:
@@ -60,6 +63,38 @@ int main()
             check_function = check_bank_operation_by_date;
             cout << "***** Операции за ноябрь 2021 *****\n\n";
             break;
+        case 3:
+        {
+            // массивы указателей на функции, выбор по индексу
+            void (*sorts[2])(bank_operation * [], int, compare_function) = { selection_sort, quick_sort };
+            compare_function compares[2] = { compare_by_purpose, compare_by_account_type_amount };
+
+            cout << "Метод сортировки:\n";
+            cout << "1) Сортировка выбором\n";
+            cout << "2) Быстрая сортировка\n";
+            cout << "\nНомер метода: ";
+            int method;
+            cin >> method;
+            cout << "\nКритерий сортировки:\n";
+            cout << "1) По возрастанию назначения платежа\n";
+            cout << "2) По возрастанию номера счёта, затем по возрастанию вида операции,\n";
+            cout << "   затем по убыванию суммы\n";
+            cout << "\nНомер критерия: ";
+            int criterion;
+            cin >> criterion;
+            cout << '\n';
+            if (method < 1 || method > 2 || criterion < 1 || criterion > 2)
+            {
+                throw "Такого пункта нет";
+            }
+            sorts[method - 1](operations, size, compares[criterion - 1]);
+            cout << "***** Отсортированные операции *****\n\n";
+            for (int i = 0; i < size; i++)
+            {
+                output(operations[i]);
+            }
+            break;
+        }
         default:
             throw "Такого пункта нет";
         }
