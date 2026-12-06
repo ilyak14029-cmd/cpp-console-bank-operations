@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <windows.h>
 
 using namespace std;
@@ -21,16 +22,18 @@ int main()
         read("data.txt", operations, size);
         for (int i = 0; i < size; i++)
         {
-            cout << operations[i]->operation_date.day << ' ';
-            cout << operations[i]->operation_date.month << ' ';
-            cout << operations[i]->operation_date.year << '\n';
-            cout << operations[i]->operation_time.hour << ' ';
-            cout << operations[i]->operation_time.minute << ' ';
-            cout << operations[i]->operation_time.second << '\n';
-            cout << operations[i]->type << '\n';
-            cout << operations[i]->account << '\n';
-            cout << operations[i]->amount << '\n';
-            cout << operations[i]->purpose << "\n\n";
+            bank_operation* op = operations[i];
+            cout << "Дата и время..: " << setfill('0')
+                << setw(2) << op->operation_date.day << '.'
+                << setw(2) << op->operation_date.month << '.'
+                << setw(2) << op->operation_date.year << ' '
+                << setw(2) << op->operation_time.hour << ':'
+                << setw(2) << op->operation_time.minute << ':'
+                << setw(2) << op->operation_time.second << '\n';
+            cout << "Вид операции..: " << op->type << '\n';
+            cout << "Счёт..........: " << op->account << '\n';
+            cout << "Сумма.........: " << fixed << setprecision(2) << op->amount << '\n';
+            cout << "Назначение....: " << op->purpose << "\n\n";
         }
         for (int i = 0; i < size; i++)
         {
