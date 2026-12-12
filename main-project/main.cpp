@@ -9,6 +9,8 @@ using namespace std;
 #include "constants.h"
 #include "filter.h"
 #include "sorting.h"
+#include "processing.h"
+
 
 void output(bank_operation* op)
 {
@@ -49,6 +51,7 @@ int main()
         cout << "1) Вывести все приходные операции\n";
         cout << "2) Вывести все операции за ноябрь 2021 года\n";
         cout << "3) Отсортировать операции\n";
+        cout << "4) Вывести текущую сумму на счёте\n";
         cout << "\nНомер выбранного пункта: ";
         int item;
         cin >> item;
@@ -65,7 +68,6 @@ int main()
             break;
         case 3:
         {
-            // массивы указателей на функции, выбор по индексу
             void (*sorts[2])(bank_operation * [], int, compare_function) = { selection_sort, quick_sort };
             compare_function compares[2] = { compare_by_purpose, compare_by_account_type_amount };
 
@@ -95,6 +97,11 @@ int main()
             }
             break;
         }
+        case 4:
+            cout << "***** Сумма на счёте *****\n\n";
+            cout << fixed << setprecision(2) << process(operations, size) << "\n\n";
+            break;
+
         default:
             throw "Такого пункта нет";
         }
