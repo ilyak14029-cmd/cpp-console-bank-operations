@@ -60,5 +60,10 @@ namespace unittestproject
             Assert::AreEqual(-50.0, process(array, 1));
             delete_operations(array, 1);
         }
+        TEST_METHOD(TestEmpty)
+        {
+            bank_operation* array[1];
+            Assert::AreEqual(0.0, process(array, 0));
+        }
     };
 }
