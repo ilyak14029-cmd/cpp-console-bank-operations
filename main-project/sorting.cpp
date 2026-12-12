@@ -81,7 +81,6 @@ int compare_by_account_type_amount(bank_operation* first, bank_operation* second
     {
         return result;
     }
-    // сумма по убыванию: большая сумма считается "меньшей"
     if (first->amount > second->amount)
     {
         return -1;

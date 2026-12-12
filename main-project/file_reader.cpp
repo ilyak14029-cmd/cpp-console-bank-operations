@@ -50,7 +50,7 @@ void read(const char* file_name, bank_operation* array[], int& size)
         file >> item->account;
         file >> buffer;
         item->amount = atof(buffer);
-        file.get(); // пропуск пробела перед назначением
+        file.get();
         file.getline(item->purpose, MAX_STRING_SIZE);
         array[size++] = item;
     }

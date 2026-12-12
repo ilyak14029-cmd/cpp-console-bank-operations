@@ -54,7 +54,10 @@ int main()
         cout << "4) Вывести текущую сумму на счёте\n";
         cout << "\nНомер выбранного пункта: ";
         int item;
-        cin >> item;
+        if (!(cin >> item))
+        {
+            throw "Нужно ввести число";
+        }
         cout << '\n';
         switch (item)
         {
